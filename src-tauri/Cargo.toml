@@ -1,0 +1,60 @@
+[package]
+name = "rpuk-screenshot-cropper"
+version = "3.0.0"
+description = "Desktop app for cropping and organising RPUK/FiveM screenshots"
+authors = ["KeyErrorFinn"]
+edition = "2021"
+publish = false
+
+[lib]
+name = "rpuk_screenshot_cropper_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+# The native dialogs and clipboard that Tauri's own plugins wrap. The dialog plugin replaces window.confirm with an
+# asynchronous version, which would always skip the "Discard unsaved crop-area changes?" question.
+rfd = "0.18"
+arboard = { version = "3", default-features = false, features = ["image-data"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+tokio = { version = "1", features = ["fs", "time", "sync", "macros"] }
+tokio-util = "0.7"
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "multipart"] }
+notify = "9"
+trash = { version = "5", default-features = false, features = ["coinit_apartmentthreaded"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+jpeg-encoder = "0.7"
+libwebp-sys = "0.14"
+fast_image_resize = { version = "6", features = ["image"] }
+moxcms = "0.9"
+sha2 = "0.10"
+aes-gcm = "0.10"
+base64 = "0.22"
+chrono = "0.4"
+fastrand = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_UI_Shell",
+] }
+
+[dev-dependencies]
+tempfile = "3"
+
+# Image work is far too slow without optimisation, even in development.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true

@@ -71,6 +71,10 @@ const ImageDisplay = ({
             if (action === 'next') setNextDisplayImage()
             if (action === 'select') toggleSelected()
             if (action === 'copy') copyImage()
+            if (action === 'reset-zoom') {
+                setZoom(1)
+                setPan({ x: 0, y: 0 })
+            }
             if (action === 'close') close()
         }
         window.addEventListener('keydown', handleKeyDown)

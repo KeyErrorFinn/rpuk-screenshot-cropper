@@ -1,0 +1,36 @@
+{
+    "$schema": "https://schema.tauri.app/config/2",
+    "productName": "RPUK Screenshot Cropper",
+    "mainBinaryName": "rpuk-screenshot-cropper",
+    "version": "../package.json",
+    "identifier": "com.rpuk.screenshotcropper",
+    "build": {
+        "beforeDevCommand": "npm run dev:ui",
+        "devUrl": "http://localhost:5173",
+        "beforeBuildCommand": "npm run build:ui",
+        "frontendDist": "../out/ui"
+    },
+    "app": {
+        "windows": [],
+        "security": {
+            "csp": "default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+            "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost ws://localhost:5173",
+            "dangerousDisableAssetCspModification": ["style-src"]
+        }
+    },
+    "bundle": {
+        "active": true,
+        "targets": ["nsis"],
+        "publisher": "KeyErrorFinn",
+        "homepage": "https://github.com/KeyErrorFinn/rpuk-screenshot-cropper",
+        "shortDescription": "Desktop app for cropping and organising RPUK/FiveM screenshots",
+        "icon": ["icons/icon.png", "icons/icon.ico"],
+        "windows": {
+            "nsis": {
+                "installMode": "currentUser",
+                "installerIcon": "icons/icon.ico",
+                "installerHooks": "installer.nsh"
+            }
+        }
+    }
+}

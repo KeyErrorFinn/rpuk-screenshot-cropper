@@ -1,4 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
+import './bridge'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 

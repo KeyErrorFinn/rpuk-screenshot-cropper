@@ -9,6 +9,7 @@ import { useSettings } from '@renderer/context/SettingsContext'
 import { reconcileCroppedFolderSummaries } from '@renderer/lib/croppedFolders'
 import { createObjectUrlCache } from '@renderer/lib/objectUrlCache'
 import ActivityCenter from '@components/ActivityCenter'
+import ShortcutsMenu from '@components/ShortcutsMenu'
 import { useActivityCenter } from '@renderer/hooks/useActivityCenter'
 import { useWorkspacePreferences } from '@renderer/hooks/useWorkspacePreferences'
 import { useAppVersion } from '@renderer/hooks/useAppVersion'
@@ -737,6 +738,7 @@ const MainScreen = () => {
                     ))}
                 </nav>
                 <div className="ml-auto flex gap-2">
+                    <ShortcutsMenu />
                     <button
                         aria-label="Open activity"
                         title="Open activity"
