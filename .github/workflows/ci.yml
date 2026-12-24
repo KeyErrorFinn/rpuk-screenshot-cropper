@@ -47,7 +47,9 @@ jobs:
               run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked -- -D warnings
             - name: Run Rust tests
               run: cargo test --manifest-path src-tauri/Cargo.toml --locked
+            - name: Build app
+              run: npm run build:unpack
             - name: Run end-to-end tests
-              run: npm run test:e2e
+              run: .github/run-e2e.ps1
             - name: Build installer
               run: npm run build
