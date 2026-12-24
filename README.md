@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/KeyErrorFinn/rpuk-screenshot-cropper/actions/workflows/ci.yml"><img alt="Continuous integration" src="https://github.com/KeyErrorFinn/rpuk-screenshot-cropper/actions/workflows/ci.yml/badge.svg" /></a>
-  <a href="https://img.shields.io/badge/version-3.0.0-2563eb"><img alt="Version 3.0.0" src="https://img.shields.io/badge/version-3.0.0-2563eb" /></a>
+  <a href="https://github.com/KeyErrorFinn/rpuk-screenshot-cropper/blob/main/package.json"><img alt="Version from package.json" src="https://img.shields.io/github/package-json/v/KeyErrorFinn/rpuk-screenshot-cropper?label=version&amp;color=2563eb" /></a>
   <a href="https://github.com/KeyErrorFinn/rpuk-screenshot-cropper/commits/main"><img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/KeyErrorFinn/rpuk-screenshot-cropper" /></a>
   <a href="https://github.com/KeyErrorFinn/rpuk-screenshot-cropper/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/KeyErrorFinn/rpuk-screenshot-cropper" /></a>
 </p>
@@ -80,6 +80,7 @@ Useful commands:
 npm.cmd test
 npm.cmd run test:ui
 npm.cmd run test:rust
+npm.cmd run format:check
 npm.cmd run lint
 npm.cmd run test:e2e
 ```
@@ -90,7 +91,7 @@ Build the installer with `npm.cmd run build`. It is written to `src-tauri/target
 
 The Rust tests cover cropping, transactions, recovery, uploads, folder monitoring, path checks, and the import from version 2.x. Crops and thumbnails are compared with files made by Sharp in version 2.0.2. The Node tests cover pure interface logic, and Vitest covers the bridge, dialogs, workspace preferences, and gallery behaviour. Playwright drives the real release build with its own data folder and a local stand-in for Gyazo.
 
-The GitHub Actions workflow runs everything on Windows and builds the installer.
+The GitHub Actions workflow checks formatting, runs everything on Windows, and builds the installer.
 
 ## Data and recovery
 

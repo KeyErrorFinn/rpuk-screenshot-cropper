@@ -7,6 +7,7 @@
     "homepage": "https://github.com/KeyErrorFinn/rpuk-screenshot-cropper",
     "scripts": {
         "format": "prettier --write .",
+        "format:check": "prettier --check .",
         "lint": "eslint --cache .",
         "test": "node --test tests/*.test.js",
         "test:ui": "vitest run --config vitest.config.js",

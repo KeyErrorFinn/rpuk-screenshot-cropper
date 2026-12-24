@@ -1,51 +1,53 @@
 name: Continuous integration
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
 
 permissions:
-  contents: read
+    contents: read
 
 jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Set up Rust
-        run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
-      - name: Cache Rust build
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            src-tauri/target
-          key: rust-${{ runner.os }}-${{ hashFiles('src-tauri/Cargo.lock') }}
-          restore-keys: rust-${{ runner.os }}-
-      - name: Install dependencies
-        run: npm ci
-      - name: Run Node tests
-        run: npm test
-      - name: Run UI tests
-        run: npm run test:ui
-      - name: Lint
-        run: npm run lint
-      - name: Build interface
-        run: npm run build:ui
-      - name: Check Rust code
-        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked -- -D warnings
-      - name: Run Rust tests
-        run: cargo test --manifest-path src-tauri/Cargo.toml --locked
-      - name: Run end-to-end tests
-        run: npm run test:e2e
-      - name: Build installer
-        run: npm run build
+    build:
+        runs-on: windows-latest
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v4
+            - name: Set up Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - name: Set up Rust
+              run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
+            - name: Cache Rust build
+              uses: actions/cache@v4
+              with:
+                  path: |
+                      ~/.cargo/registry
+                      ~/.cargo/git
+                      src-tauri/target
+                  key: rust-${{ runner.os }}-${{ hashFiles('src-tauri/Cargo.lock') }}
+                  restore-keys: rust-${{ runner.os }}-
+            - name: Install dependencies
+              run: npm ci
+            - name: Run Node tests
+              run: npm test
+            - name: Run UI tests
+              run: npm run test:ui
+            - name: Check formatting
+              run: npm run format:check
+            - name: Lint
+              run: npm run lint
+            - name: Build interface
+              run: npm run build:ui
+            - name: Check Rust code
+              run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked -- -D warnings
+            - name: Run Rust tests
+              run: cargo test --manifest-path src-tauri/Cargo.toml --locked
+            - name: Run end-to-end tests
+              run: npm run test:e2e
+            - name: Build installer
+              run: npm run build
