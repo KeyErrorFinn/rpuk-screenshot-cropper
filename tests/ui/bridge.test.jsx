@@ -37,8 +37,8 @@ test('every command exists in Rust', async () => {
     const shortcuts = await readFile('src/renderer/src/lib/keyboardShortcuts.js', 'utf8')
     const used = new Set(
         [
-            ...source.matchAll(/(?:call|send|bytes)\("(\w+)"/g),
-            ...shortcuts.matchAll(/"(window_\w+)"/g)
+            ...source.matchAll(/(?:call|send|bytes)(s*'(w+)'/g),
+            ...shortcuts.matchAll(/'(window_w+)'/g)
         ].map((match) => match[1])
     )
     const registered = new Set([...rust.matchAll(/commands::(\w+)/g)].map((match) => match[1]))
