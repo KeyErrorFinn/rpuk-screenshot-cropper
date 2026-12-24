@@ -9,6 +9,7 @@ import { useSettings } from "@renderer/context/SettingsContext";
 import { reconcileCroppedFolderSummaries } from "@renderer/lib/croppedFolders";
 import { createObjectUrlCache } from "@renderer/lib/objectUrlCache";
 import ActivityCenter from "@components/ActivityCenter";
+import ShortcutsMenu from "@components/ShortcutsMenu";
 import { useActivityCenter } from "@renderer/hooks/useActivityCenter";
 import { useWorkspacePreferences } from "@renderer/hooks/useWorkspacePreferences";
 import { useAppVersion } from "@renderer/hooks/useAppVersion";
@@ -409,7 +410,7 @@ const MainScreen = () => {
             <nav className="flex rounded-lg bg-[#202227] p-1" aria-label="Main views">
                 {[["crop", "Crop"], ["view", "View"]].map(([value, label]) => <button key={value} onClick={() => changeTab(value)} className={`h-7 rounded-md px-3 text-xs font-medium transition ${activeTab === value ? "bg-[#34373d] text-white shadow-sm" : "text-white/55 hover:text-white"}`}>{label}</button>)}
             </nav>
-            <div className="ml-auto flex gap-2"><button aria-label="Open activity" title="Open activity" onClick={() => activity.setOpen(true)} className="relative grid size-9 place-items-center rounded-lg bg-[#202227] text-white/80 transition hover:bg-[#292c32] hover:text-white"><ListTodo size={16} />{activity.activities.some(item => item.status === "running" || item.status === "failed") && <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-emerald-400" />}</button><button aria-label="Open settings" title="Open settings" onClick={() => setSettingsOpen(true)} className="grid size-9 place-items-center rounded-lg bg-[#202227] text-white/80 transition hover:bg-[#292c32] hover:text-white"><Settings size={17} /></button></div>
+            <div className="ml-auto flex gap-2"><ShortcutsMenu /><button aria-label="Open activity" title="Open activity" onClick={() => activity.setOpen(true)} className="relative grid size-9 place-items-center rounded-lg bg-[#202227] text-white/80 transition hover:bg-[#292c32] hover:text-white"><ListTodo size={16} />{activity.activities.some(item => item.status === "running" || item.status === "failed") && <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-emerald-400" />}</button><button aria-label="Open settings" title="Open settings" onClick={() => setSettingsOpen(true)} className="grid size-9 place-items-center rounded-lg bg-[#202227] text-white/80 transition hover:bg-[#292c32] hover:text-white"><Settings size={17} /></button></div>
         </header>
 
         {activeTab === "crop" && <Crop screenshots={screenshots} selectedImages={selectedScreenshots} setSelectedImages={setSelectedScreenshots} refreshImages={refreshScreenshots} refreshing={refreshingScreenshots} refreshLibrary={refreshCroppedImages} importImages={importImages} cropScreenshots={cropScreenshots} cropping={cropping} undoLastCrop={undoLastCrop} undoing={undoingCrop} restoredImages={restoredSourceImages} onBatchRestored={result => setRestoredSourceImages(previous => Object.fromEntries([...Object.entries(previous), ...(result.restoredImages || []).map(image => [image.name, true])]))} copyImage={copySourceImage} loadFullImage={loadSourceImage} cropInsets={userSettings.cropInsets} cropPresets={userSettings.cropPresets} galleryColumns={galleryColumns} setGalleryColumns={setGalleryColumns} />}

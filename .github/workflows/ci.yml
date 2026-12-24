@@ -20,6 +20,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Set up Rust
+        run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
+      - name: Cache Rust build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: rust-${{ runner.os }}-${{ hashFiles('src-tauri/Cargo.lock') }}
+          restore-keys: rust-${{ runner.os }}-
       - name: Install dependencies
         run: npm ci
       - name: Run Node tests
@@ -28,7 +39,13 @@ jobs:
         run: npm run test:ui
       - name: Lint
         run: npm run lint
-      - name: Build
-        run: npm run build
-      - name: Run packaged end-to-end tests
+      - name: Build interface
+        run: npm run build:ui
+      - name: Check Rust code
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked -- -D warnings
+      - name: Run Rust tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml --locked
+      - name: Run end-to-end tests
         run: npm run test:e2e
+      - name: Build installer
+        run: npm run build

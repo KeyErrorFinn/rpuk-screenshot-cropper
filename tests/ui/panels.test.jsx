@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import ActivityCenter from "../../src/renderer/src/components/ActivityCenter.jsx";
 import BatchHistory from "../../src/renderer/src/components/BatchHistory.jsx";
+import ShortcutsMenu from "../../src/renderer/src/components/ShortcutsMenu.jsx";
 
 describe("activity centre", () => {
     test("shows operation details and clears completed work", () => {
@@ -32,4 +33,19 @@ describe("crop history", () => {
         await waitFor(() => expect(restored).toHaveBeenCalled());
         expect(screen.queryByText("shot.png")).not.toBeInTheDocument();
     });
+});
+
+test("the shortcuts menu opens, and closes with Escape or a click elsewhere", () => {
+    render(<ShortcutsMenu />);
+    const button = screen.getByRole("button", { name: "Keyboard shortcuts" });
+    const menu = () => screen.queryByRole("dialog", { name: "Keyboard shortcuts" });
+    expect(menu()).toBeNull();
+    fireEvent.click(button);
+    expect(menu()).toHaveTextContent("Full screen on or offF11");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(menu()).toBeNull();
+    expect(button).toHaveFocus();
+    fireEvent.click(button);
+    fireEvent.click(screen.getByTestId("shortcuts-backdrop"));
+    expect(menu()).toBeNull();
 });

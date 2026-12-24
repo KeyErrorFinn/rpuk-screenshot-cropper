@@ -1,12 +1,14 @@
-import eslint from '@electron-toolkit/eslint-config'
-import eslintConfigPrettier from '@electron-toolkit/eslint-config-prettier'
+import eslint from '@eslint/js'
+import eslintConfigPrettier from 'eslint-config-prettier'
 import eslintPluginReact from 'eslint-plugin-react'
 import eslintPluginReactHooks from 'eslint-plugin-react-hooks'
 import eslintPluginReactRefresh from 'eslint-plugin-react-refresh'
+import globals from 'globals'
 
 export default [
-    { ignores: ['**/node_modules', '**/dist', '**/out'] },
-    eslint,
+    { ignores: ['**/node_modules', '**/dist', '**/out', 'src-tauri/target', 'src-tauri/gen'] },
+    eslint.configs.recommended,
+    { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
     eslintPluginReact.configs.flat.recommended,
     eslintPluginReact.configs.flat['jsx-runtime'],
     {
@@ -27,10 +29,5 @@ export default [
             ...eslintPluginReactRefresh.configs.vite.rules
         }
     },
-    eslintConfigPrettier,
-    {
-        rules: {
-            'prettier/prettier': 'off'
-        }
-    }
+    eslintConfigPrettier
 ]

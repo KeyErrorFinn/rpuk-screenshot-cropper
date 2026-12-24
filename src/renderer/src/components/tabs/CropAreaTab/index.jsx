@@ -104,6 +104,9 @@ const CropAreaTab = ({ screenshots, loadFullImage }) => {
             } else if (event.key.toLowerCase() === "y") {
                 event.preventDefault();
                 redo();
+            } else if (event.key === "0") {
+                event.preventDefault();
+                setZoom(1);
             }
         };
         window.addEventListener("keydown", handleHistoryShortcut);

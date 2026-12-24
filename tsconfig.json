@@ -1,13 +1,15 @@
 {
-  "files": [],
-  "references": [{ "path": "./tsconfig.node.json" }],
+  "include": ["src/**/*"],
   "compilerOptions": {
-    "composite": true,
-    "types": ["electron-vite/node"],
-    "baseUrl": ".",
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "noEmit": true,
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "paths": {
-      "@/*": ["./src/renderer/src/*"],
-      "@renderer/*": ["src/renderer/src/*"]
+      "@renderer/*": ["./src/renderer/src/*"],
+      "@components/*": ["./src/renderer/src/components/*"]
     }
   }
 }
